@@ -72,7 +72,7 @@ app.post('/api/messages', async (req, res) => {
   if (!userMessage) return;
 
   const userId = activity.from?.id || 'teams-user';
-  const serviceUrl = activity.serviceUrl;
+  const serviceUrl = (activity.serviceUrl || '').replace(/\/?$/, '/');
   const conversationId = activity.conversation?.id;
   const replyToId = activity.id;
 
